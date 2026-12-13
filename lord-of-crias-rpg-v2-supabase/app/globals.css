@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: var(--font-cinzel), 'Cinzel', serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-gold: var(--gold);
+  --color-blood: var(--blood);
+  --color-mystic: var(--mystic);
+  --color-silver: var(--silver);
+  --color-parchment: var(--parchment);
+  --color-parchment-deep: var(--parchment-deep);
+  --color-ink: var(--ink);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0e0d0c;
+  --foreground: #ece3d0;
+  --card: #181614;
+  --card-foreground: #ece3d0;
+  --popover: #181614;
+  --popover-foreground: #ece3d0;
+  --primary: #c8a253;
+  --primary-foreground: #0e0d0c;
+  --secondary: #221f1b;
+  --secondary-foreground: #ece3d0;
+  --muted: #221f1b;
+  --muted-foreground: #9a8f7c;
+  --accent: #2a251e;
+  --accent-foreground: #ece3d0;
+  --destructive: #b3202a;
+  --border: rgb(200 162 83 / 0.3);
+  --input: rgb(200 162 83 / 0.3);
+  --ring: #c8a253;
+  --radius: 0.5rem;
+
+  --gold: #c8a253;
+  --blood: #b3202a;
+  --mystic: #3e7fc1;
+  --silver: #9ba3ad;
+  --parchment: #f2e5c9;
+  --parchment-deep: #e6d2a8;
+  --ink: #2c1e14;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.bg-obsidian {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(200 162 83 / 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgb(179 32 42 / 0.05), transparent 70%);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f1d999 0%, #c8a253 45%, #8a6a2c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hex-clip {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.parchment {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgb(255 255 255 / 0.35), transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgb(139 94 42 / 0.18), transparent 50%),
+    radial-gradient(ellipse at center, var(--parchment) 0%, var(--parchment-deep) 75%, #c9ab78 100%),
+    repeating-linear-gradient(0deg, rgb(44 30 20 / 0.025) 0 1px, transparent 1px 3px);
+  box-shadow:
+    inset 0 0 80px rgb(92 58 24 / 0.45),
+    inset 0 0 12px rgb(92 58 24 / 0.35),
+    0 30px 60px -20px rgb(0 0 0 / 0.8);
+  color: var(--ink);
+}
+
+.book-fold {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(44 30 20 / 0.08) 30%,
+    rgb(44 30 20 / 0.38) 50%,
+    rgb(44 30 20 / 0.08) 70%,
+    transparent 100%
+  );
+}
+
+@keyframes rarity-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 14px -4px #22d3ee, inset 0 0 18px -10px #22d3ee;
+  }
+  50% {
+    box-shadow: 0 0 30px 0 #22d3ee, inset 0 0 24px -6px #22d3ee;
+  }
+}
+.rarity-arcanus {
+  animation: rarity-pulse 2.4s ease-in-out infinite;
+}
+
+@property --eterna-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes eterna-spin {
+  to {
+    --eterna-angle: 360deg;
+  }
+}
+.rarity-eterna {
+  position: relative;
+  border-color: transparent !important;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(
+        from var(--eterna-angle),
+        #f1d999,
+        #c8a253,
+        #f0abfc,
+        #67e8f9,
+        #fde68a,
+        #c8a253,
+        #f1d999
+      )
+      border-box;
+  animation: eterna-spin 5s linear infinite;
+  box-shadow: 0 0 32px -8px #f1d999;
+}
+
+@keyframes level-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px -2px rgb(200 162 83 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 26px 2px rgb(241 217 153 / 0.85);
+  }
+}
+.level-glow {
+  animation: level-glow 1.8s ease-in-out infinite;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rarity-arcanus,
+  .rarity-eterna,
+  .level-glow {
+    animation: none;
+  }
+}
